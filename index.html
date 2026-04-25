@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار حقوق الإنسان - من قيس لقطته ريم</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        calm: {
+                            bg: '#faf5ff',       // خلفية بنفسجي/وردي فاتح جداً
+                            card: '#ffffff',
+                            primary: '#7e22ce',  // بنفسجي جذاب
+                            primaryHover: '#6b21a8',
+                            secondary: '#d8b4fe',
+                            accent: '#f3e8ff',   // لمسات وردية/بنفسجية فاتحة
+                            textMain: '#374151', 
+                            textMuted: '#6b7280',
+                            correct: '#10b981',  
+                            wrong: '#ef4444'     
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #faf5ff;
+            color: #374151;
+            background-image: radial-gradient(#d8b4fe 0.5px, transparent 0.5px), radial-gradient(#d8b4fe 0.5px, #faf5ff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        .option-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.01);
+            border-color: #7e22ce;
+            background-color: #f3e8ff;
+            box-shadow: 0 10px 15px -3px rgba(126, 34, 206, 0.15);
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.95;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-header {
+            background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- الترويسة بالتصميم الجديد -->
+    <header class="glass-header text-white py-10 px-4 shadow-xl relative z-10 rounded-b-[2rem] mb-6">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-5 text-center">
+            
+            <!-- الإهداء المطلوب -->
+            <div class="bg-white/20 hover:bg-white/30 transition-colors px-8 py-3 rounded-full font-extrabold text-lg md:text-xl backdrop-blur-md border border-white/40 shadow-lg flex items-center gap-3">
+                <span class="text-2xl">🐱</span> 
+                من قيس لقطته ريم 
+                <span class="text-2xl">💖</span>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-wide mt-2 drop-shadow-md">اختبار حقوق الإنسان والنظم الديمقراطية</h1>
+            <p class="text-purple-100 font-semibold text-lg">اختبر معلوماتك في 50 سؤالاً تفاعلياً</p>
+        </div>
+    </header>
+
+    <!-- منطقة الاختبار -->
+    <main class="flex-grow flex items-center justify-center p-4 py-8">
+        
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="w-full max-w-2xl bg-calm-card rounded-3xl shadow-2xl border border-purple-100 p-8 md:p-12 text-center fade-in">
+            <div class="w-24 h-24 bg-calm-accent rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border-4 border-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-calm-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <h2 class="text-3xl font-bold text-calm-primary mb-4">مستعد للاختبار؟</h2>
+            <p class="text-lg text-calm-textMuted mb-8 leading-relaxed">
+                يحتوي هذا الاختبار على <strong>50 سؤالاً</strong> يغطي كافة تفاصيل مادة حقوق الإنسان.
+                <br>ركز جيداً، فالقطة ريم تراقب أداءك! 🐾
+            </p>
+            <button id="btn-start" class="bg-calm-primary hover:bg-calm-primaryHover text-white font-bold text-xl py-4 px-12 rounded-2xl transition-all shadow-lg hover:shadow-purple-500/50 transform hover:-translate-y-1 w-full md:w-auto">
+                بدء الاختبار الآن
+            </button>
+        </div>
+
+        <!-- شاشة الاختبار -->
+        <div id="quiz-screen" class="w-full max-w-3xl bg-calm-card rounded-3xl shadow-2xl border border-purple-100 p-6 md:p-10 hidden relative fade-in">
+            <div class="mb-8">
+                <div class="flex justify-between items-center text-sm font-bold text-calm-textMuted mb-3">
+                    <span id="question-counter" class="bg-gray-100 px-4 py-1.5 rounded-lg">سؤال 1 من 50</span>
+                    <span id="score-display" class="bg-calm-accent px-4 py-1.5 rounded-lg text-calm-primary shadow-sm border border-purple-200">النتيجة: 0</span>
+                </div>
+                <div class="w-full bg-purple-50 rounded-full h-4 shadow-inner overflow-hidden border border-purple-100">
+                    <div id="progress-bar" class="bg-gradient-to-r from-purple-400 to-calm-primary h-full rounded-full transition-all duration-500 relative" style="width: 2%;">
+                        <div class="absolute inset-0 bg-white/20 w-full h-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="question-container" class="fade-in">
+                <h3 id="question-text" class="text-xl md:text-2xl font-extrabold text-calm-textMain mb-8 leading-snug border-r-4 border-calm-primary pr-4"></h3>
+                <div id="options-container" class="flex flex-col gap-4"></div>
+            </div>
+
+            <div class="mt-10 flex justify-end">
+                <button id="next-btn" class="hidden bg-calm-primary hover:bg-calm-primaryHover text-white font-bold py-3 px-10 rounded-xl transition-all shadow-md hover:shadow-lg">
+                    السؤال التالي
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="w-full max-w-2xl bg-calm-card rounded-3xl shadow-2xl border border-purple-100 p-8 md:p-12 text-center hidden fade-in">
+            <h2 class="text-3xl font-bold text-calm-textMain mb-8">اكتمل الاختبار!</h2>
+            
+            <div class="w-48 h-48 mx-auto rounded-full border-[10px] border-calm-accent flex items-center justify-center mb-8 relative bg-white shadow-xl">
+                <div class="text-5xl font-extrabold text-calm-primary">
+                    <span id="final-score">0</span><span class="text-3xl text-purple-300">/50</span>
+                </div>
+            </div>
+            
+            <h3 id="feedback-message" class="text-2xl font-bold text-calm-primary mb-4"></h3>
+            <p class="text-calm-textMuted mb-10 text-lg">القطة ريم فخورة بجهودك! 🐈💖</p>
+            
+            <button id="btn-restart" class="bg-calm-secondary hover:bg-calm-primary text-white font-bold text-lg py-4 px-12 rounded-2xl transition-all shadow-md hover:shadow-lg">
+                إعادة الاختبار
+            </button>
+        </div>
+
+    </main>
+
+    <!-- تذييل -->
+    <footer class="bg-white/80 backdrop-blur-sm border-t border-purple-100 py-6 text-center text-calm-textMuted text-sm mt-auto">
+        <p class="text-base font-bold text-calm-primary">من قيس لقطته ريم 🐾</p>
+        <p class="mt-1 opacity-70">مع تمنياتي لك بالتوفيق والنجاح &copy; 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // بنك الأسئلة (50 سؤال)
+            const quizData = [
+                { q: "ما هو الهدف من حظر سحب الجنسية التعسفي؟", options: ["حماية الفرد من فقدان هويته القانونية وحرمانه من التعليم والعلاج", "منع المواطنين من السفر للخارج", "إجبار المواطنين على دفع الضرائب", "تسهيل حصول المواطن على راتب من الأمم المتحدة"], correct: 0 },
+                { q: "هل يجوز تفتيش المراسلات الإلكترونية وفق القانون؟", options: ["لا يجوز إلا بأمر قضائي ولأسباب مبررة", "نعم، يحق لأي رجل أمن تفتيشها في أي وقت", "لا، يمنع تفتيشها مطلقاً حتى لو بأمر قضائي", "نعم، إذا وافق مدير شركة الاتصالات"], correct: 0 },
+                { q: "ماذا يشترط الدستور لنزع الملكية الخاصة؟", options: ["أن تكون للمنفعة العامة ومقابل تعويض عادل", "أن تكون لغايات بناء مراكز تجارية للمسؤولين", "أن يتم النزع دون تعويض لخدمة ميزانية الدولة", "لا يشترط شيء، فالدولة تملك كل الأراضي"], correct: 0 },
+                { q: "من هو المخول قانونياً بإصدار أمر تفتيش المنازل؟", options: ["السلطة القضائية أو المدعي العام", "مختار الحي فقط", "أي ضابط شرطة دون الرجوع للقضاء", "الوزير المختص فقط"], correct: 0 },
+                { q: "ما هي السمة البارزة للديمقراطية المباشرة؟", options: ["انعدام وجود نواب، فالشعب يتخذ القرارات بنفسه", "وجود برلمان منتخب لمدى الحياة", "تدخل الجيش في صنع القرارات", "حصر التصويت بالطبقة الغنية فقط"], correct: 0 },
+                { q: "الديمقراطية التي نعيشها اليوم في معظم دول العالم هي:", options: ["الديمقراطية النيابية", "الديمقراطية المباشرة", "الديمقراطية الاشتراكية", "الديمقراطية المطلقة"], correct: 0 },
+                { q: "أداة (الاستفتاء السياسي) تستخدم عادة في:", options: ["أخذ رأي الشعب في معاهدات أو تحالفات دولية مصيرية", "الموافقة على تعديل مادة في الدستور", "عزل نائب من البرلمان", "انتخاب رئيس لبلدية محلية"], correct: 0 },
+                { q: "ما هو (الحل الشعبي) في الديمقراطية شبه المباشرة؟", options: ["حق الشعب في التصويت لإنهاء ولاية البرلمان قبل انتهاء مدته", "اقتحام الشعب لمقر البرلمان", "إضراب شعبي لرفض دفع الضرائب", "تنازل البرلمان عن صلاحياته للحكومة"], correct: 0 },
+                { q: "(عزل رئيس الجمهورية) هو إحدى أدوات:", options: ["الديمقراطية شبه المباشرة", "الديمقراطية النيابية", "الأنظمة الدكتاتورية", "الديمقراطية المباشرة"], correct: 0 },
+                { q: "هل يحق للمفلس تجارياً ولم يُرد اعتباره أن ينتخب؟", options: ["لا، يُحرم من حق الانتخاب قانونياً", "نعم، فالمال لا علاقة له بالحقوق السياسية", "يحق له الانتخاب ولكن لا يحق له الترشح", "يحق له التصويت في الانتخابات البلدية فقط"], correct: 0 },
+                { q: "لتأسيس حزب سياسي في الأردن، يجب ألا يقل عمر المؤسس عن:", options: ["18 عاماً", "21 عاماً", "25 عاماً", "30 عاماً"], correct: 0 },
+                { q: "إذا أراد موظف عام الترشح للانتخابات النيابية، فماذا عليه أن يفعل؟", options: ["تقديم استقالته قبل 60 يوماً من الاقتراع", "أخذ إجازة بدون راتب فقط", "يحق له الترشح وهو على رأس عمله", "نقل مكان عمله إلى دائرة انتخابية أخرى"], correct: 0 },
+                { q: "لماذا تم تخفيض سن الترشح لـ 25 عاماً وسن الحزبية لـ 18 عاماً؟", options: ["لتمكين الشباب وتعزيز دورهم في الحياة السياسية", "لتقليل أعداد كبار السن في البرلمان", "لتخفيف العبء عن الهيئة المستقلة للانتخاب", "لأسباب تتعلق بالميزانية المالية للدولة"], correct: 0 },
+                { q: "ما هي الفئات التي يُخصص لها (كوتات) في قانون الانتخاب؟", options: ["المرأة، الشباب، والمسيحيين والشركس", "كبار السن والمتقاعدين العسكريين", "أصحاب الشركات والمصانع", "اللاجئين السياسيين فقط"], correct: 0 },
+                { q: "في شروط الترشح للبرلمان، كم مدة حمل الجنسية الأردنية كحد أدنى؟", options: ["10 سنوات على الأقل", "5 سنوات على الأقل", "مجرد الحصول عليها يمنح حق الترشح", "15 سنة شمسية"], correct: 0 },
+                { q: "ما هو مبرر حرمان القضاة من الانتساب للأحزاب؟", options: ["لضمان استقلاليتهم وحياديتهم التامة في تطبيق العدالة", "لأن عملهم يستهلك كل وقتهم", "لأن القاضي لا يُسمح له بالتصويت أصلاً", "بناءً على طلب من الأحزاب نفسها"], correct: 0 },
+                { q: "المذهب الفردي (الرأسمالي) يرى أن حقوق الإنسان:", options: ["حقوق طبيعية تولد مع الإنسان وتسبق وجود الدولة", "منحة من الدولة يمكن استردادها متى شاءت", "مقتصرة على الحقوق الاقتصادية فقط", "حقوق مكتسبة بعد سن البلوغ فقط"], correct: 0 },
+                { q: "ما هو موقف المذهب الاشتراكي من (الملكية الخاصة لوسائل الإنتاج)؟", options: ["يطالب بإلغائها وجعلها ملكاً للدولة لحماية العمال", "يشجعها ويدعم المستثمرين", "يفرض عليها ضرائب مخففة فقط", "يعتبرها حقاً مقدساً لا يُمس"], correct: 0 },
+                { q: "المذهب الذي حاول إيجاد نقطة توازن بين الحرية الفردية وتدخل الدولة هو:", options: ["المذهب الاجتماعي", "المذهب الفردي", "المذهب الاشتراكي", "المذهب الشيوعي"], correct: 0 },
+                { q: "ما هو المقصود بـ (النقابات الملزمة)؟", options: ["هي النقابات التي يُعتبر الانتساب إليها شرطاً أساسياً لممارسة المهنة", "هي التي تلزم أعضاءها بدفع مبالغ باهظة", "هي التي تجبر العمال على الإضراب", "هي النقابات التابعة للحكومة مباشرة"], correct: 0 },
+                { q: "في حالات الكوارث الطبيعية كالزلازل، هل يجوز إجبار الأشخاص على العمل؟", options: ["نعم، وهو استثناء مسموح به لـ (السخرة) للضرورة القصوى", "لا، يُمنع العمل الإجباري تحت أي ظرف", "نعم، ولكن للأجانب فقط", "لا، إلا إذا تبرعوا بذلك طوعاً"], correct: 0 },
+                { q: "لماذا لا تُعتبر الصحافة (سلطة رابعة) بالمعنى الدستوري الدقيق؟", options: ["لأنها لا تمتلك سلطة إصدار قرارات ملزمة كالسلطات الثلاث", "لأنها دائماً تابعة للحكومة", "لعدم وجود قوانين تنظم عملها", "لأن الدستور يمنعها من التدخل بالسياسة"], correct: 0 },
+                { q: "من أهم الحقوق (الشخصية التقليدية) التي تحمي الكيان المادي للفرد:", options: ["الحق في الأمن والسلامة الجسدية من التعذيب", "حق الانتخاب والترشح", "حق الانتماء للأحزاب", "حق تأسيس الشركات"], correct: 0 },
+                { q: "ما هو مصير الأقوال أو الاعترافات التي تؤخذ تحت وطأة التعذيب؟", options: ["تُعتبر باطلة قانونياً ولا يُعتد بها", "تُقبل إذا كانت الجريمة خطيرة", "يترك تقديرها للقاضي فقط", "تعتبر صحيحة إذا شهد عليها رجل أمن"], correct: 0 },
+                { q: "(حرية العقيدة) تختلف عن (حرية العبادة) في أن العقيدة:", options: ["حرية داخلية مطلقة لا يمكن للدولة التدخل فيها", "تمارس علناً في الساحات العامة", "مقيدة بقانون يحظر تغييرها", "تخضع للرقابة الأمنية دائماً"], correct: 0 },
+                { q: "(حرية العبادة) مقيدة بشرط أساسي هو:", options: ["ألا تخل بالنظام العام أو تتنافى مع الآداب العامة", "أن تكون ديانة سماوية فقط", "ألا تقام في أوقات الدوام الرسمي", "أن يدفع المصلون ضريبة للدولة"], correct: 0 },
+                { q: "وفقاً للتشريع الأردني، ما هي المرحلة التعليمية التي تعتبر (إلزامية ومجانية)؟", options: ["التعليم الأساسي", "التعليم الجامعي", "رياض الأطفال فقط", "التعليم الثانوي بأكمله"], correct: 0 },
+                { q: "ما هو دور (ديوان المظالم)؟", options: ["النظر في شكاوى المواطنين المتعلقة بالتعسف أو الخلل في الإدارة العامة", "محاكمة مرتكبي الجرائم الخطيرة", "جمع الضرائب والرسوم من الشركات", "تنظيم سير الانتخابات النيابية"], correct: 0 },
+                { q: "كيف تعامل الإسلام مع الحق في الحياة؟", options: ["اعتبره منحة إلهية مقدسة وحرم الاعتداء عليه أو الانتحار", "اعتبره حقاً دنيوياً يمكن التنازل عنه", "سمح بإنهاء الحياة عند اليأس والمرض", "لم ينص عليه صراحة وترك الأمر للعرف"], correct: 0 },
+                { q: "ما هي مقولة عمر بن الخطاب التي تؤسس لحرية الإنسان؟", options: ["متى استعبدتم الناس وقد ولدتهم أمهاتهم أحراراً", "من أمن العقوبة أساء الأدب", "العدل أساس الملك", "لو عثرت بغلة في العراق لسُئلت عنها"], correct: 0 },
+                { q: "في العدالة الجنائية الإسلامية، تعني قاعدة (لا تزر وازرة وزر أخرى):", options: ["شخصية العقوبة، فلا يُعاقب شخص بجريمة غيره", "توزيع العقوبة على أقارب الجاني", "إلغاء العقوبة إذا تاب الجاني", "السماح بدفع الدية في كل الجرائم"], correct: 0 },
+                { q: "نظام الحكم في الإسلام الذي يقابله مفهوم المشاركة السياسية الحديثة يسمى:", options: ["الشورى", "الخلافة الوراثية", "الديمقراطية المباشرة", "البيعة القسرية"], correct: 0 },
+                { q: "ما هو (حق الإجارة) في الإسلام؟", options: ["هو ما يُعرف حديثاً بحق اللجوء وتوفير الحماية للمضطهد", "استئجار المنازل والأراضي", "إجبار الناس على دفع الزكاة", "تأجير الجنود للدفاع عن الدولة"], correct: 0 },
+                { q: "ما هو النقد الذي وجهه الكتاب لتطبيق الديانة اليهودية لحقوق الإنسان؟", options: ["احتكار الحقوق لفئة معينة بناءً على فكرة (شعب الله المختار)", "عدم وجود قوانين اقتصادية في شريعتهم", "تحريمهم للتجارة مع الغرباء", "إلزامهم للجميع بدخول ديانتهم"], correct: 0 },
+                { q: "في أي سياق جاءت الاتفاقية الدولية للحقوق الاقتصادية والاجتماعية 1966؟", options: ["التأكيد على حماية الأسرة، وتوفير بيئة عمل آمنة، وأجور عادلة", "إلغاء عقوبة الإعدام للأحداث", "تنظيم الأسرى في الحروب", "ترسيم الحدود الدولية بين الدول الناشئة"], correct: 0 },
+                { q: "حق الشعوب في التحرر من الاستعمار واختيار نظامها السياسي يسمى:", options: ["حق تقرير المصير", "الحماية الدولية", "الحق في اللجوء", "الوصاية الأممية"], correct: 0 },
+                { q: "تعتبر (الشرعة الكبرى - الماجنا كارتا 1215) وثيقة هامة لأنها:", options: ["قيدت سلطة الملك الإنجليزي وضمنت حقوقاً أساسية للشعب", "كانت أول دستور لدولة عربية", "أعلنت استقلال أمريكا عن بريطانيا", "ألغت نظام الرق في العالم"], correct: 0 },
+                { q: "من منظور تاريخي، كيف كانت حقوق الإنسان في العصور البدائية؟", options: ["غائبة تماماً، وساد قانون القوة وسلطة القبيلة المطلقة", "كانت مثالية وتطبق بدقة", "كانت تركز على حقوق المرأة حصراً", "مبنية على دساتير مكتوبة على الحجر"], correct: 0 },
+                { q: "الحقوق السياسية (كالانتخاب) تمنح عادة لـ:", options: ["المواطنين الذين يحملون جنسية الدولة فقط", "لجميع المقيمين على أرض الدولة", "للأجانب الذين استثمروا أموالهم", "للمتعلمين تعليماً جامعياً فقط"], correct: 0 },
+                { q: "الحق في الحياة والأمن يُعتبر من الحقوق:", options: ["الفردية اللصيقة بشخصية الإنسان والتي تمنح للمواطن والأجنبي", "السياسية الخاصة بالمواطنين فقط", "الاقتصادية المرتبطة بالعمل", "الذهنية والفكرية"], correct: 0 },
+                { q: "(المذهب الموضوعي) يُعرّف الحق بأنه:", options: ["مصلحة مادية أو معنوية يحميها القانون بغض النظر عن إرادة الفرد", "سلطة إرادية يمتلكها الفرد", "منحة إلهية لا علاقة للقانون بها", "مجرد واجب اجتماعي"], correct: 0 },
+                { q: "الحقوق (العينية) تعني:", options: ["سلطة مباشرة يمنحها القانون للشخص على شيء مادي معين كحق الملكية", "التزام شخص بدفع مبلغ لآخر", "حق الفرد في نشر كتابه", "حق الشخص في ترشيح نفسه"], correct: 0 },
+                { q: "الحقوق الناتجة عن الإبداع الأدبي أو العلمي كبراءات الاختراع تُسمى:", options: ["الحقوق الذهنية أو الفكرية", "الحقوق المالية المطلقة", "الحقوق العينية الأصلية", "الحقوق الشخصية التبعية"], correct: 0 },
+                { q: "الحق الذي يتطلب من الدولة التدخل لتقديمه (مثل توفير المدارس والمستشفيات) يُسمى:", options: ["حقاً إيجابياً", "حقاً سلبياً", "حقاً سياسياً", "حقاً حصرياً"], correct: 0 },
+                { q: "الحق الذي يطلب من الدولة (عدم التدخل) وتركه لخيارات الفرد (مثل حرية التعبير) يُسمى:", options: ["حقاً سلبياً", "حقاً إيجابياً", "حقاً عينياً", "حقاً مجرداً"], correct: 0 },
+                { q: "الفلاسفة يعتبرون أن مناط التكليف والميزة التي تجعل الإنسان مستحقاً للحقوق هي:", options: ["العقل", "القوة الجسدية", "الثروة المالية", "الانتماء العشائري"], correct: 0 },
+                { q: "أي من الفئات التالية يجب عليها الاستقالة قبل الترشح للانتخابات النيابية؟", options: ["الموظفون في الوزارات والدوائر الحكومية", "العاملون في القطاع الخاص", "أصحاب المهن الحرة كالأطباء والمحامين", "الطلاب الجامعيون"], correct: 0 },
+                { q: "ما هو المقصود بـ (الرأي المنشق) حول الإعلان العالمي لحقوق الإنسان 1948؟", options: ["الخلاف الفقهي حول هل هو وثيقة ملزمة قانونياً أم مجرد توصية أدبية/أخلاقية", "الخلاف حول مكان توقيع الإعلان", "رفض بعض الدول لحقوق المرأة فيه", "عدم الاعتراف به من قبل المحكمة الجنائية"], correct: 0 },
+                { q: "في حالة فرض (الإقامة الجبرية) على مواطن، ما هو الشرط الدستوري لذلك؟", options: ["أن يكون بقرار مستند إلى قانون ولأسباب تتعلق بأمن الدولة", "أن يتم بمجرد الاشتباه دون قانون", "أن يتم بقرار من مختار المنطقة", "لا يشترط شيء، فهو من صلاحيات الشرطة المطلقة"], correct: 0 },
+                { q: "ما الذي يقصده الدستور الأردني بحق الأفراد في (مخاطبة السلطات)؟", options: ["حق المواطنين في تقديم الشكاوى أو المطالبات للحكومة بالطرق السلمية", "حق المواطنين في اقتحام المقار الحكومية", "حق النواب فقط في التحدث مع الوزراء", "حق الصحافة حصراً في نقل مطالب الناس"], correct: 0 }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let currentOptions = []; 
+
+            const startScreen = document.getElementById('start-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultScreen = document.getElementById('result-screen');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const nextBtn = document.getElementById('next-btn');
+            const questionCounter = document.getElementById('question-counter');
+            const scoreDisplay = document.getElementById('score-display');
+            const progressBar = document.getElementById('progress-bar');
+            const finalScore = document.getElementById('final-score');
+            const feedbackMessage = document.getElementById('feedback-message');
+            
+            // ربط الأزرار بالوظائف
+            document.getElementById('btn-start').addEventListener('click', startQuiz);
+            document.getElementById('btn-restart').addEventListener('click', restartQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+
+            // دالة خلط الخيارات (لبعثرة الإجابات)
+            function shuffleArray(array) {
+                let currentIndex = array.length, randomIndex;
+                while (currentIndex != 0) {
+                    randomIndex = Math.floor(Math.random() * currentIndex);
+                    currentIndex--;
+                    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+                }
+                return array;
+            }
+
+            function startQuiz() {
+                startScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                loadQuestion();
+            }
+
+            function loadQuestion() {
+                const q = quizData[currentQuestionIndex];
+                questionText.innerText = q.q;
+                
+                questionCounter.innerText = `سؤال ${currentQuestionIndex + 1} من ${quizData.length}`;
+                scoreDisplay.innerText = `النتيجة: ${score}`;
+                const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+                progressBar.style.width = `${progressPercent === 0 ? 2 : progressPercent}%`;
+
+                // حفظ الإجابة الصحيحة
+                const correctAnswerText = q.options[q.correct];
+                let shuffledOptions = [...q.options];
+                shuffleArray(shuffledOptions);
+                
+                currentOptions = shuffledOptions.map(opt => ({
+                    text: opt,
+                    isCorrect: opt === correctAnswerText
+                }));
+
+                optionsContainer.innerHTML = '';
+                currentOptions.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn w-full text-right p-5 rounded-2xl border-2 border-purple-100 bg-white text-calm-textMain font-bold text-base md:text-lg hover:bg-purple-50 focus:outline-none';
+                    btn.innerText = option.text;
+                    btn.onclick = () => selectOption(btn, option.isCorrect, index);
+                    optionsContainer.appendChild(btn);
+                });
+
+                nextBtn.classList.add('hidden');
+            }
+
+            function selectOption(selectedBtn, isCorrect, selectedIndex) {
+                const allBtns = optionsContainer.querySelectorAll('button');
+                
+                // تعطيل الأزرار بعد الإجابة
+                allBtns.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:bg-purple-50');
+                });
+
+                if (isCorrect) {
+                    score++;
+                    selectedBtn.classList.remove('border-purple-100');
+                    selectedBtn.classList.add('border-calm-correct', 'bg-emerald-50', 'text-emerald-800');
+                    selectedBtn.innerHTML += ` <span class="float-left text-calm-correct font-bold">✔</span>`;
+                } else {
+                    selectedBtn.classList.remove('border-purple-100');
+                    selectedBtn.classList.add('border-calm-wrong', 'bg-red-50', 'text-red-800');
+                    selectedBtn.innerHTML += ` <span class="float-left text-calm-wrong font-bold">✖</span>`;
+                    
+                    // إظهار الإجابة الصحيحة
+                    allBtns.forEach((btn, idx) => {
+                        if (currentOptions[idx].isCorrect) {
+                            btn.classList.remove('border-purple-100');
+                            btn.classList.add('border-calm-correct', 'bg-emerald-50', 'text-emerald-800');
+                        }
+                    });
+                }
+
+                scoreDisplay.innerText = `النتيجة: ${score}`;
+                
+                nextBtn.classList.remove('hidden');
+                if(currentQuestionIndex === quizData.length - 1) {
+                    nextBtn.innerText = 'إنهاء الاختبار وإظهار النتيجة';
+                }
+            }
+
+            function nextQuestion() {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    const container = document.getElementById('question-container');
+                    container.classList.remove('fade-in');
+                    void container.offsetWidth; 
+                    container.classList.add('fade-in');
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            function showResults() {
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                
+                finalScore.innerText = score;
+                
+                if (score === 50) {
+                    feedbackMessage.innerText = "علامة كاملة! بطل حقيقي 🌟";
+                } else if (score >= 40) {
+                    feedbackMessage.innerText = "ممتاز جداً! أداء رائع 👏";
+                } else if (score >= 25) {
+                    feedbackMessage.innerText = "جيد! لكن يمكنك تقديم الأفضل 👍";
+                } else {
+                    feedbackMessage.innerText = "لا تستسلم! راجع الملخص وحاول مجدداً 💪";
+                }
+            }
+
+            function restartQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                resultScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                loadQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
